@@ -7,37 +7,37 @@ on:
   workflow_dispatch:
     inputs:
       from_code:
-        description: '出发地三字码 (如 LZO)'
+        description: '出发地三字码 (如 CGQ)'
         required: true
-        default: 'LZO'
+        default: 'CGQ'
       from_name:
-        description: '出发地名称 (如 泸州)'
+        description: '出发地名称 (如 长春)'
         required: true
-        default: '泸州'
+        default: '长春'
       to_code:
-        description: '目的地三字码 (如 BJS)'
+        description: '目的地三字码 (如 CTU)'
         required: true
-        default: 'BJS'
+        default: 'CTU'
       to_name:
-        description: '目的地名称 (如 北京)'
+        description: '目的地名称 (如 成都)'
         required: true
-        default: '北京'
+        default: '成都'
       depart_dates:
-        description: '去程日期, 逗号分隔 (如 2026-09-30,2026-10-01)'
+        description: '去程日期, 逗号分隔 (如 2027-02-14,2027-02-15,2027-02-16)'
         required: true
-        default: '2026-09-30,2026-10-01,2026-10-02'
+        default: '2027-02-14,2027-02-15,2027-02-16'
       return_dates:
-        description: '回程日期, 逗号分隔 (可选)'
+        description: '回程日期, 逗号分隔 (单程留空)'
         required: false
-        default: '2026-10-06'
+        default: ''
       platforms:
         description: '平台: fliggy,tuniu,qunar,tongcheng,ctrip'
         required: false
         default: 'fliggy,tuniu,qunar,tongcheng'
       threshold:
-        description: '低价提醒阈值（元）'
+        description: '低价提醒阈值（元，0 表示关闭）'
         required: false
-        default: '0'
+        default: '1200'
 
 permissions:
   contents: write
@@ -65,14 +65,14 @@ jobs:
       - name: Build config from workflow_dispatch or defaults
         run: |
           python scripts/build_config.py \
-            --from-code "${{ github.event.inputs.from_code || 'LZO' }}" \
-            --from-name "${{ github.event.inputs.from_name || '泸州' }}" \
-            --to-code "${{ github.event.inputs.to_code || 'BJS' }}" \
-            --to-name "${{ github.event.inputs.to_name || '北京' }}" \
-            --dates "${{ github.event.inputs.depart_dates || '2026-09-30,2026-10-01,2026-10-02' }}" \
-            --return-dates "${{ github.event.inputs.return_dates || '2026-10-06' }}" \
+            --from-code "${{ github.event.inputs.from_code || 'CGQ' }}" \
+            --from-name "${{ github.event.inputs.from_name || '长春' }}" \
+            --to-code "${{ github.event.inputs.to_code || 'CTU' }}" \
+            --to-name "${{ github.event.inputs.to_name || '成都' }}" \
+            --dates "${{ github.event.inputs.depart_dates || '2027-02-14,2027-02-15,2027-02-16' }}" \
+            --return-dates "${{ github.event.inputs.return_dates || '' }}" \
             --platforms "${{ github.event.inputs.platforms || 'fliggy,tuniu,qunar,tongcheng' }}" \
-            --threshold "${{ github.event.inputs.threshold || '0' }}" \
+            --threshold "${{ github.event.inputs.threshold || '1200' }}" \
             --serverchan-key "${{ secrets.SERVERCHAN_KEY }}" \
             --output config.yaml
 
